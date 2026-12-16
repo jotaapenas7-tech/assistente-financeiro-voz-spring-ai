@@ -14,5 +14,6 @@ jobs:
           distribution: temurin
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Testes (sem chave da OpenAI: os testes de integração com a OpenAI são pulados)
+      # Sem a chave da OpenAI, os testes que chamam a OpenAI são pulados automaticamente.
+      - name: Build e testes
         run: ./gradlew build --no-daemon
